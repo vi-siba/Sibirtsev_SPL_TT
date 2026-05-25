@@ -2,7 +2,6 @@
 #include <random>
 #include <iomanip>
 #include <algorithm>
-#include <map>
 #include <stdexcept>
 
 // Hybrid pseudo-random loot distribution system.
@@ -92,39 +91,15 @@ int main() {
     std::cout << "Enter test attempts: ";
     std::cin >> testAttempts;
 
+
     try {
+        if (testAttempts <= 0)
+            throw std::invalid_argument("Test attempts must be positive");
+        
         LootSystem system(rarePityN, maxConsecutiveRares);
 
-        int maxPityStreak = 0, currentPityStreak = 0;
-        int maxRareStreak = 0, currentRareStreak = 0;
-
-        std::map<int, int> pityStreakDistribution;
-        std::map<int, int> rareStreakDistribution;
-
         for (int i = 0; i < testAttempts; ++i) {
-            if (system.openChest()) {
-                if (currentPityStreak > 0) {
-                    pityStreakDistribution[currentPityStreak]++;
-                }
-                currentRareStreak++;
-                maxRareStreak = std::max(maxRareStreak, currentRareStreak);
-                currentPityStreak = 0;
-            }
-            else {
-                if (currentRareStreak > 0) {
-                    rareStreakDistribution[currentRareStreak]++;
-                }
-                currentPityStreak++;
-                maxPityStreak = std::max(maxPityStreak, currentPityStreak);
-                currentRareStreak = 0;
-            }
-        }
-
-        if (currentPityStreak > 0) {
-            pityStreakDistribution[currentPityStreak]++;
-        }
-        if (currentRareStreak > 0) {
-            rareStreakDistribution[currentRareStreak]++;
+            system.openChest();
         }
 
         float actualChance = (static_cast<float>(system.getTotalRareDrops()) / testAttempts) * 100;
@@ -135,18 +110,6 @@ int main() {
         std::cout << "Total rares: " << system.getTotalRareDrops() << "/" << testAttempts << std::endl;
         std::cout << "Expected rate: " << expectedChance << "%" << std::endl;
         std::cout << "Actual rate: " << actualChance << "%" << std::endl;
-        std::cout << "Max attempts without rare: " << maxPityStreak << std::endl;
-        std::cout << "Max consecutive rares: " << maxRareStreak << " (limit: " << maxConsecutiveRares << ")" << std::endl;
-
-        std::cout << "\n--- Pity Streak Distribution ---\n";
-        for (const auto& [streak, count] : pityStreakDistribution) {
-            std::cout << "  Streak " << streak << ": " << count << " times\n";
-        }
-
-        std::cout << "\n--- Rare Streak Distribution ---\n";
-        for (const auto& [streak, count] : rareStreakDistribution) {
-            std::cout << "  Streak " << streak << ": " << count << " times\n";
-        }
 
     }
     catch (const std::exception& e) {
