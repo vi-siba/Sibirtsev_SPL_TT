@@ -1,0 +1,18 @@
+# Auto detect text files
+* text=auto
+
+# C++ source files
+*.cpp text
+*.h text
+*.hpp text
+*.inl text
+
+# Visual Studio project files
+*.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.filters text eol=crlf
+
+# Binary files
+*.exe binary
+*.dll binary
+*.pdb binary

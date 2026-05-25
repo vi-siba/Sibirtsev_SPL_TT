@@ -1,0 +1,38 @@
+# Visual Studio temporary files
+.vs/
+
+# Build folders
+Debug/
+Release/
+x64/
+x86/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+
+# Generated files
+*.obj
+*.pch
+*.pdb
+*.ilk
+*.idb
+*.log
+*.tlog
+*.tmp
+*.cache
+*.exe
+
+# User-specific files
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+
+# IntelliSense
+ipch/
+
+# OS files
+.DS_Store
+Thumbs.db
